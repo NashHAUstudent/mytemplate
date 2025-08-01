@@ -1,0 +1,18 @@
+<h1>My To-Do List</h1>
+
+<form action="{% url 'blog-home' %}" method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Add Task</button>
+</form>
+
+<hr>
+
+<h2>Tasks</h2>
+<ul>
+    {% for item in tasks %}
+        <li>{{ item.title }}</li>
+    {% empty %}
+        <li>No tasks yet. Add one!</li>
+    {% endfor %}
+</ul>
